@@ -1509,7 +1509,8 @@
   "limit": 35,
   "status": "Being built",
   "lat": 34.16002,
-  "lon": -118.23802
+  "lon": -118.23802,
+  "approximate": false
  },
  {
   "id": 201,
@@ -1521,7 +1522,8 @@
   "limit": 25,
   "status": "Being built",
   "lat": 34.13338,
-  "lon": -118.25501
+  "lon": -118.25501,
+  "approximate": false
  },
  {
   "id": 202,
@@ -1533,7 +1535,8 @@
   "limit": 40,
   "status": "Being built",
   "lat": 34.15938,
-  "lon": -118.26093
+  "lon": -118.26093,
+  "approximate": false
  },
  {
   "id": 203,
@@ -1545,7 +1548,8 @@
   "limit": 35,
   "status": "Being built",
   "lat": 34.1484,
-  "lon": -118.27264
+  "lon": -118.27264,
+  "approximate": false
  },
  {
   "id": 204,
@@ -1557,7 +1561,8 @@
   "limit": 40,
   "status": "Being built",
   "lat": 34.16592,
-  "lon": -118.28269
+  "lon": -118.28269,
+  "approximate": false
  },
  {
   "id": 205,
@@ -1569,7 +1574,8 @@
   "limit": 40,
   "status": "Being built",
   "lat": 34.17049,
-  "lon": -118.28865
+  "lon": -118.28865,
+  "approximate": false
  },
  {
   "id": 206,
@@ -1581,7 +1587,8 @@
   "limit": 25,
   "status": "Being built",
   "lat": 34.14536,
-  "lon": -118.25495
+  "lon": -118.25495,
+  "approximate": false
  },
  {
   "id": 207,
@@ -1593,7 +1600,8 @@
   "limit": 35,
   "status": "Being built",
   "lat": 34.15079,
-  "lon": -118.25793
+  "lon": -118.25793,
+  "approximate": false
  },
  {
   "id": 208,
@@ -1605,7 +1613,8 @@
   "limit": 30,
   "status": "Being built",
   "lat": 34.15273,
-  "lon": -118.23081
+  "lon": -118.23081,
+  "approximate": false
  },
  {
   "id": 209,
@@ -1617,7 +1626,8 @@
   "limit": 25,
   "status": "Issuing tickets",
   "lat": 33.7971,
-  "lon": -118.19373
+  "lon": -118.19373,
+  "approximate": false
  },
  {
   "id": 210,
@@ -1629,7 +1639,8 @@
   "limit": 30,
   "status": "Issuing tickets",
   "lat": 33.77534,
-  "lon": -118.15678
+  "lon": -118.15678,
+  "approximate": false
  },
  {
   "id": 211,
@@ -1641,7 +1652,8 @@
   "limit": 35,
   "status": "Issuing tickets",
   "lat": 33.86434,
-  "lon": -118.18555
+  "lon": -118.18555,
+  "approximate": false
  },
  {
   "id": 212,
@@ -1653,7 +1665,8 @@
   "limit": 30,
   "status": "Issuing tickets",
   "lat": 33.85958,
-  "lon": -118.19831
+  "lon": -118.19831,
+  "approximate": false
  },
  {
   "id": 213,
@@ -1665,7 +1678,8 @@
   "limit": 30,
   "status": "Issuing tickets",
   "lat": 33.76672,
-  "lon": -118.18938
+  "lon": -118.18938,
+  "approximate": false
  },
  {
   "id": 214,
@@ -1677,7 +1691,8 @@
   "limit": 30,
   "status": "Issuing tickets",
   "lat": 33.80438,
-  "lon": -118.18937
+  "lon": -118.18937,
+  "approximate": false
  },
  {
   "id": 215,
@@ -1689,7 +1704,8 @@
   "limit": 30,
   "status": "Issuing tickets",
   "lat": 33.87435,
-  "lon": -118.20205
+  "lon": -118.20205,
+  "approximate": false
  },
  {
   "id": 216,
@@ -1701,7 +1717,8 @@
   "limit": 25,
   "status": "Issuing tickets",
   "lat": 33.75755,
-  "lon": -118.12482
+  "lon": -118.12482,
+  "approximate": false
  },
  {
   "id": 217,
@@ -1713,7 +1730,8 @@
   "limit": 40,
   "status": "Issuing tickets",
   "lat": 33.77535,
-  "lon": -118.13296
+  "lon": -118.13296,
+  "approximate": false
  },
  {
   "id": 218,
@@ -1725,7 +1743,8 @@
   "limit": 35,
   "status": "Issuing tickets",
   "lat": 33.76463,
-  "lon": -118.18794
+  "lon": -118.18794,
+  "approximate": false
  },
  {
   "id": 219,
@@ -1737,7 +1756,8 @@
   "limit": 30,
   "status": "Warnings only",
   "lat": 33.76602,
-  "lon": -118.18024
+  "lon": -118.18024,
+  "approximate": false
  },
  {
   "id": 220,
@@ -1749,7 +1769,8 @@
   "limit": 30,
   "status": "Issuing tickets",
   "lat": 33.7826,
-  "lon": -118.14916
+  "lon": -118.14916,
+  "approximate": false
  },
  {
   "id": 221,
@@ -1761,7 +1782,8 @@
   "limit": 40,
   "status": "Warnings only",
   "lat": 33.79961,
-  "lon": -118.12538
+  "lon": -118.12538,
+  "approximate": false
  },
  {
   "id": 222,
@@ -1773,7 +1795,8 @@
   "limit": 40,
   "status": "Issuing tickets",
   "lat": 33.82281,
-  "lon": -118.16769
+  "lon": -118.16769,
+  "approximate": false
  },
  {
   "id": 223,
@@ -1785,7 +1808,8 @@
   "limit": 30,
   "status": "Issuing tickets",
   "lat": 33.78261,
-  "lon": -118.17852
+  "lon": -118.17852,
+  "approximate": false
  },
  {
   "id": 224,
@@ -1797,7 +1821,8 @@
   "limit": 35,
   "status": "Issuing tickets",
   "lat": 33.79257,
-  "lon": -118.21549
+  "lon": -118.21549,
+  "approximate": false
  },
  {
   "id": 225,
@@ -1809,7 +1834,8 @@
   "limit": 35,
   "status": "Issuing tickets",
   "lat": 33.83684,
-  "lon": -118.19019
+  "lon": -118.19019,
+  "approximate": false
  },
  {
   "id": 226,
@@ -1821,7 +1847,8 @@
   "limit": 35,
   "status": "Issuing tickets",
   "lat": 33.87756,
-  "lon": -118.2038
+  "lon": -118.2038,
+  "approximate": false
  },
  {
   "id": 227,
@@ -1846,7 +1873,8 @@
   "limit": 45,
   "status": "Being built",
   "lat": 34.02414,
-  "lon": -118.83361
+  "lon": -118.83361,
+  "approximate": false
  },
  {
   "id": 229,
@@ -1871,7 +1899,8 @@
   "limit": 45,
   "status": "Being built",
   "lat": 34.03871,
-  "lon": -118.65508
+  "lon": -118.65508,
+  "approximate": false
  },
  {
   "id": 231,

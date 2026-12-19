@@ -309,6 +309,10 @@ def main():
     if DRY:
         return
     if changes:
+        # The app needs every field on every camera, or it ignores the whole list.
+        for c in cams:
+            c.setdefault("district", 0)
+            c.setdefault("approximate", False)
         CAMS.write_text(json.dumps(cams, indent=1, ensure_ascii=False) + "\n")
     # only report problems that weren't already reported, so a daily run doesn't repeat itself
     digest = hashlib.sha256("\n".join(sorted(problems)).encode()).hexdigest() if problems else ""
