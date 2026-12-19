@@ -1,4 +1,4 @@
-"""Weekly camera checker for Cam Alert.
+"""Daily camera checker for Cam Alert.
 
 Reads each city's official speed camera list, compares it with cameras.json and:
   * updates status / speed limit of known cameras,
@@ -312,7 +312,7 @@ def main():
         CAMS.write_text(json.dumps(cams, indent=1, ensure_ascii=False) + "\n")
     STATE.write_text(json.dumps(state, indent=1) + "\n")
     if problems:
-        REPORT.write_text("The weekly camera check found something that needs a person:\n\n"
+        REPORT.write_text("The daily camera check found something that needs a person:\n\n"
                           + "\n".join(f"- {p}" for p in problems)
                           + ("\n\nChanges it made automatically:\n" + "\n".join(f"- {c}" for c in changes)
                              if changes else "") + "\n")

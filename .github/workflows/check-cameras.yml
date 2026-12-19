@@ -1,8 +1,8 @@
-name: Weekly camera check
+name: Daily camera check
 
 on:
   schedule:
-    - cron: "0 15 * * 1"   # every Monday, 7 AM Los Angeles time (8 AM in summer)
+    - cron: "0 15 * * *"   # every day, 7 AM Los Angeles time (8 AM in summer)
   workflow_dispatch:         # "Run workflow" button on GitHub, to run it any time
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No camera changes this week."
           else
-            git commit -m "Weekly camera update $(date -u +%F)"
+            git commit -m "Daily camera update $(date -u +%F)"
             git push
           fi
 
@@ -43,7 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh label create camera-check --color D93F0B --description "Weekly camera check" 2>/dev/null || true
+          gh label create camera-check --color D93F0B --description "Daily camera check" 2>/dev/null || true
           open=$(gh issue list --label camera-check --state open --json number --jq '.[0].number')
           if [ -n "$open" ]; then
             gh issue comment "$open" --body-file report.md
@@ -56,5 +56,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue create --title "Weekly camera check crashed ($(date -u +%F))" \
-            --body "The weekly camera check failed to run. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+          gh issue create --title "Daily camera check crashed ($(date -u +%F))" \
+            --body "The daily camera check failed to run. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
