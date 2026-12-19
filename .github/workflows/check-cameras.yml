@@ -1,0 +1,60 @@
+name: Weekly camera check
+
+on:
+  schedule:
+    - cron: "0 15 * * 1"   # every Monday, 7 AM Los Angeles time (8 AM in summer)
+  workflow_dispatch:         # "Run workflow" button on GitHub, to run it any time
+
+permissions:
+  contents: write   # to save the updated cameras.json
+  issues: write     # to open an issue (which emails you) when something needs a person
+
+concurrency: camera-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pypdf==5.*
+
+      - name: Read the cities' official lists and update cameras.json
+        run: python tools/check_cameras.py
+
+      - name: Save changes
+        run: |
+          git config user.name "camera-check bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add cameras.json tools/state.json
+          if git diff --cached --quiet; then
+            echo "No camera changes this week."
+          else
+            git commit -m "Weekly camera update $(date -u +%F)"
+            git push
+          fi
+
+      - name: Tell a person about anything it couldn't handle
+        if: hashFiles('report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create camera-check --color D93F0B --description "Weekly camera check" 2>/dev/null || true
+          open=$(gh issue list --label camera-check --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file report.md
+          else
+            gh issue create --title "Camera check needs a look ($(date -u +%F))" --label camera-check --body-file report.md
+          fi
+
+      - name: Fail loudly if the checker itself crashed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Weekly camera check crashed ($(date -u +%F))" \
+            --body "The weekly camera check failed to run. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
