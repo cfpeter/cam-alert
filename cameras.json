@@ -90,7 +90,7 @@
   "from": "S Rampart Blvd",
   "to": "S Park View St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.061,
   "lon": -118.2795,
   "approximate": true
@@ -162,7 +162,7 @@
   "from": "Morse Ave",
   "to": "Goodland Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.19395,
   "lon": -118.41406,
   "approximate": false
@@ -186,7 +186,7 @@
   "from": "Mammoth Ave",
   "to": "Ventura Canyon Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.18667,
   "lon": -118.43083,
   "approximate": true
@@ -198,7 +198,7 @@
   "from": "Canby Ave",
   "to": "LA River",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.1866,
   "lon": -118.53858,
   "approximate": false
@@ -210,7 +210,7 @@
   "from": "Erwin St",
   "to": "Victory Blvd",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.18534,
   "lon": -118.53603,
   "approximate": false
@@ -222,7 +222,7 @@
   "from": "Arminta St",
   "to": "Strathern St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.21439,
   "lon": -118.57104,
   "approximate": true
@@ -234,7 +234,7 @@
   "from": "Winnetka Ave",
   "to": "Quakertown Ave",
   "limit": 40,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.169,
   "lon": -118.573,
   "approximate": true
@@ -246,7 +246,7 @@
   "from": "Hatillo Ave",
   "to": "Corbin Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.19383,
   "lon": -118.56225,
   "approximate": true
@@ -258,7 +258,7 @@
   "from": "Wyandotte St",
   "to": "Valerio St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.20317,
   "lon": -118.53606,
   "approximate": false
@@ -270,7 +270,7 @@
   "from": "Vanalden Ave",
   "to": "Calvin Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.2011,
   "lon": -118.55183,
   "approximate": false
@@ -282,7 +282,7 @@
   "from": "Belmar Ave",
   "to": "Tampa Ave",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.18658,
   "lon": -118.5559,
   "approximate": false
@@ -306,7 +306,7 @@
   "from": "LA River",
   "to": "Newcastle Ave",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.18661,
   "lon": -118.52677,
   "approximate": false
@@ -330,7 +330,7 @@
   "from": "Lindley Ave",
   "to": "Hesperia Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.20113,
   "lon": -118.52675,
   "approximate": false
@@ -342,7 +342,7 @@
   "from": "N Vista St",
   "to": "Camino Palmero St",
   "limit": 30,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.10165,
   "lon": -118.35094,
   "approximate": false
@@ -390,7 +390,7 @@
   "from": "Ventura Bl",
   "to": "Margate St",
   "limit": 40,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.16537,
   "lon": -118.51857,
   "approximate": false
@@ -498,7 +498,7 @@
   "from": "Pacoima Wash",
   "to": "Cedros Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.23545,
   "lon": -118.45581,
   "approximate": false
@@ -522,7 +522,7 @@
   "from": "Louise Ave",
   "to": "High Tech Los Angeles East Dwy",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.18663,
   "lon": -118.5059,
   "approximate": false
@@ -546,7 +546,7 @@
   "from": "Sepulveda Blvd",
   "to": "Columbus Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.194,
   "lon": -118.463,
   "approximate": true
@@ -558,7 +558,7 @@
   "from": "Kester Ave",
   "to": "Sherman Cir (midblock)",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.20126,
   "lon": -118.45748,
   "approximate": true
@@ -570,7 +570,7 @@
   "from": "Stagg St",
   "to": "Saticoy St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.21027,
   "lon": -118.46621,
   "approximate": true
@@ -594,7 +594,7 @@
   "from": "Terra Bella St",
   "to": "Nordhoff St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.23829,
   "lon": -118.44249,
   "approximate": false
@@ -618,7 +618,7 @@
   "from": "5 Fwy",
   "to": "Laurel Canyon Blvd",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.25789,
   "lon": -118.43335,
   "approximate": false
@@ -642,7 +642,7 @@
   "from": "Pinney St",
   "to": "Hoyt St",
   "limit": 40,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.25987,
   "lon": -118.43328,
   "approximate": false
@@ -666,7 +666,7 @@
   "from": "Wolfskill St",
   "to": "Pacoima Wash",
   "limit": 40,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.26849,
   "lon": -118.44247,
   "approximate": false
@@ -678,7 +678,7 @@
   "from": "Noble Ave",
   "to": "Pacoima Wash",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.23548,
   "lon": -118.45988,
   "approximate": false
@@ -690,7 +690,7 @@
   "from": "Herrick Ave",
   "to": "De Foe Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.27237,
   "lon": -118.41351,
   "approximate": false
@@ -738,7 +738,7 @@
   "from": "S Van Ness Ave",
   "to": "Haas Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.97458,
   "lon": -118.31914,
   "approximate": false
@@ -750,7 +750,7 @@
   "from": "S Halldale Ave",
   "to": "Raymond Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.98235,
   "lon": -118.29875,
   "approximate": false
@@ -762,7 +762,7 @@
   "from": "W 62nd St",
   "to": "W 64th St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.98192,
   "lon": -118.30026,
   "approximate": false
@@ -798,7 +798,7 @@
   "from": "W 67th St",
   "to": "W 68th St (east)",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.97842,
   "lon": -118.28281,
   "approximate": false
@@ -822,7 +822,7 @@
   "from": "W 57th St",
   "to": "W 58th Pl",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.99049,
   "lon": -118.29151,
   "approximate": true
@@ -846,7 +846,7 @@
   "from": "W 62nd St",
   "to": "W Gage Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.98289,
   "lon": -118.28268,
   "approximate": false
@@ -858,7 +858,7 @@
   "from": "S Hoover St",
   "to": "S Figueroa St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.98237,
   "lon": -118.28498,
   "approximate": false
@@ -894,7 +894,7 @@
   "from": "E 74th St",
   "to": "E 77th St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.97051,
   "lon": -118.26517,
   "approximate": false
@@ -1085,7 +1085,7 @@
   "street": "Vista Del Mar",
   "from": "City Limit",
   "to": "Culver Bl",
-  "limit": 40,
+  "limit": 45,
   "status": "Being built",
   "lat": 33.95,
   "lon": -118.446,
@@ -1230,7 +1230,7 @@
   "from": "N Bronson Ave",
   "to": "101 Fwy",
   "limit": 30,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.09806,
   "lon": -118.31687,
   "approximate": false
@@ -1326,7 +1326,7 @@
   "from": "S Mott Ave",
   "to": "S Evergreen Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.03829,
   "lon": -118.20656,
   "approximate": false
@@ -1337,7 +1337,7 @@
   "street": "S San Pedro St",
   "from": "E 17th St",
   "to": "E 15th St",
-  "limit": 35,
+  "limit": 25,
   "status": "Being built",
   "lat": 34.0285,
   "lon": -118.255,
@@ -1349,7 +1349,7 @@
   "street": "S San Pedro St",
   "from": "E 6th St",
   "to": "Winston St",
-  "limit": 40,
+  "limit": 25,
   "status": "Being built",
   "lat": 34.04361,
   "lon": -118.24437,
@@ -1386,7 +1386,7 @@
   "from": "Topaz St",
   "to": "Monterey Rd",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.08481,
   "lon": -118.18908,
   "approximate": false
@@ -1410,7 +1410,7 @@
   "from": "W Sandison St",
   "to": "E N St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.79002,
   "lon": -118.26323,
   "approximate": true
