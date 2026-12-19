@@ -310,8 +310,12 @@ def main():
         return
     if changes:
         CAMS.write_text(json.dumps(cams, indent=1, ensure_ascii=False) + "\n")
+    # only report problems that weren't already reported, so a daily run doesn't repeat itself
+    digest = hashlib.sha256("\n".join(sorted(problems)).encode()).hexdigest() if problems else ""
+    is_new = digest != state.get("last_report", "")
+    state["last_report"] = digest
     STATE.write_text(json.dumps(state, indent=1) + "\n")
-    if problems:
+    if problems and is_new:
         REPORT.write_text("The daily camera check found something that needs a person:\n\n"
                           + "\n".join(f"- {p}" for p in problems)
                           + ("\n\nChanges it made automatically:\n" + "\n".join(f"- {c}" for c in changes)
