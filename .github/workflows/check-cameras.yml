@@ -26,11 +26,14 @@ jobs:
       - name: Read the cities' official lists and update cameras.json
         run: python tools/check_cameras.py
 
+      - name: Check the red light camera lists
+        run: python tools/check_redlights.py
+
       - name: Save changes
         run: |
           git config user.name "camera-check bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add cameras.json tools/state.json
+          git add cameras.json redlights.json tools/state.json tools/state_red.json
           if git diff --cached --quiet; then
             echo "No camera changes today."
           else
