@@ -1,4 +1,4 @@
-"""Daily camera checker for Cam Alert.
+"""Camera checker for Cam Alert (runs every 4 hours on GitHub).
 
 Reads each city's official speed camera list, compares it with cameras.json and:
   * updates status / speed limit of known cameras,
@@ -9,12 +9,16 @@ Reads each city's official speed camera list, compares it with cameras.json and:
 Run:  python tools/check_cameras.py            (edits cameras.json in place)
       python tools/check_cameras.py --dry-run  (prints what would change)
 """
-import hashlib, html, io, json, math, re, sys, time, urllib.parse, urllib.request
+import datetime, hashlib, html, json, math, os, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
+
+os.environ["TZ"] = "America/Los_Angeles"   # start dates change over at midnight here, not in London
+time.tzset()
 
 ROOT = Path(__file__).resolve().parent.parent
 CAMS = ROOT / "cameras.json"
 STATE = ROOT / "tools" / "state.json"
+DATES = ROOT / "tools" / "dates.json"   # camera id -> day its tickets start, for Los Angeles
 REPORT = ROOT / "report.md"
 UA = {"User-Agent": "Mozilla/5.0 (CamAlert camera checker; +https://github.com/cfpeter/cam-alert)"}
 DRY = "--dry-run" in sys.argv
@@ -26,13 +30,20 @@ BBOX = {  # search area for each city (south, west, north, east)
     "Malibu": "34.00,-118.95,34.10,-118.56",
 }
 problems, changes = [], []
+WARNING_DAYS = 60   # state law: 60 days of warnings before the first ticket
+GIVE_UP_AFTER = 3    # runs in a row a page must fail before a person hears about it
 
 
 # ---------- fetching ----------
-def get(url, binary=False):
+def get(url):
     req = urllib.request.Request(url, headers=UA)
-    data = urllib.request.urlopen(req, timeout=60).read()
-    return data if binary else data.decode("utf-8", "ignore")
+    for wait in (5, 20, None):   # a city site that's down for a moment gets two more tries
+        try:
+            return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "ignore")
+        except Exception:
+            if wait is None:
+                raise
+            time.sleep(wait)
 
 
 def cells(table_html):
@@ -67,12 +78,6 @@ def norm(name):
     return " ".join(toks)
 
 
-def squash(text):
-    """Street words only, no directions or St/Ave/Blvd, no spaces: for loose matching."""
-    toks = [ABBR.get(t, DIRS.get(t, t)) for t in re.sub(r"\(.*?\)|[^a-z0-9 ]", " ", text.lower()).split()]
-    return "".join(t for t in toks if t not in ABBR.values() and t not in DIRS.values())
-
-
 def key(city, street, a, b):
     return (city, norm(street), frozenset((norm(a), norm(b))))
 
@@ -82,56 +87,42 @@ LA_STATUS = {"construction": "Being built", "warning live": "Warnings only",
              "citation live": "Issuing tickets", "enforcement live": "Issuing tickets", "live": "Issuing tickets"}
 
 
+LA_MAP = "https://www.arcgis.com/sharing/rest/content/items/1782595f9631429696a3d269e4c9aea5/data?f=json"
+
+
 def la():
-    from pypdf import PdfReader
-    page = get("https://ladot.lacity.gov/speed-safety-system")
-    pdfs = sorted(set(re.findall(r'href="([^"]*/CD\d+\.pdf)"', page)))
-    if len(pdfs) < 10:
-        raise RuntimeError(f"found only {len(pdfs)} council district PDFs on the LADOT page")
+    """The city's live map. (Its council district PDFs lag weeks behind, so they aren't used.)"""
+    layers = json.loads(get(LA_MAP)).get("operationalLayers", [])
+    url = next(l["url"] for l in layers if l.get("title", "").strip().lower() == "camera system")
+    data = json.loads(get(url + "/query?where=1%3D1&outFields=*&outSR=4326&returnGeometry=true&f=json"))
     out = []
-    status_rx = re.compile(r"\s(\d{2})\s+(Construction|Warning Live|Citation Live|Enforcement Live|Live)\b")
-    for u in pdfs:
-        url = urllib.parse.urljoin("https://ladot.lacity.gov/", u)
-        district = int(re.search(r"CD(\d+)", u).group(1))
-        text = " ".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(get(url, True))).pages)
-        text = re.sub(r"\s+", " ", text)
-        # each row starts with its ID, e.g. "12-3", followed by a camera number "LASF048"
-        for chunk in re.split(rf"(?<![\w-]){district}-\d+ (?=LASF)", text)[1:]:
-            m = status_rx.search(chunk)
-            if not m:
-                continue
-            raw = strip_address(chunk[:m.start()])
-            segs = split_segment(raw) or [None, None, None]
-            out.append(dict(city="Los Angeles", district=district, street=segs[0], frm=segs[1], to=segs[2],
-                            raw=raw, limit=int(m.group(1)), status=LA_STATUS[m.group(2).lower()]))
-    if len(out) < 50:
-        raise RuntimeError(f"read only {len(out)} LA cameras from the PDFs (expected 100+)")
+    for f in data["features"]:
+        a, g = f["attributes"], f["geometry"]
+        status = LA_STATUS.get((a["System"] or "").strip().lower())
+        if not status:
+            problems.append(f"**Los Angeles:** unknown status `{a['System']}` for {a['Street_Seg']} on the city's map.")
+        street, frm, to = (a[k].strip() for k in ("Street_Seg", "From_", "To_"))
+        out.append(dict(city="Los Angeles", district=int(a["ID"].split("-")[0]), street=street, frm=frm, to=to,
+                        limit=int(a["Speed_Limi"]), status=status, pos=(round(g["y"], 5), round(g["x"], 5))))
+    if len(out) < 100:
+        raise RuntimeError(f"only {len(out)} cameras on the map")
     return out
-
-
-def strip_address(s):
-    """Drop the row ID, camera number and UPPERCASE address in front of the mixed-case street segment."""
-    toks = s.split()
-    i = 0
-    while i < len(toks) and (toks[i] == toks[i].upper()):
-        i += 1
-    if 0 < i < len(toks) and toks[i - 1] in ("N", "S", "E", "W"):
-        i -= 1  # keep a direction that belongs to the segment, e.g. "S La Cienega Blvd"
-    return " ".join(toks[i:])
-
-
-SUFFIX = r"(?:St|Ave|Av|Blvd|Bl|Dr|Rd|Way|Fwy|Pl|Ter|Hwy|Ln|Cir|Pkwy|Ct|Broadway)"
-
-
-def split_segment(s):
-    """'Nordhoff St Petit Ave Gothic Ave' -> ['Nordhoff St', 'Petit Ave', 'Gothic Ave']"""
-    parts = re.findall(rf"(.+?\b{SUFFIX}\b\.?(?: \([^)]*\))?)\s*", s.strip() + " ")
-    parts = [p.strip() for p in parts if p.strip()]
-    return parts if len(parts) == 3 else None
 
 
 def glendale():
     h = get("https://engagekh.mysocialpinpoint.com/GlendaleSpeedSafety")
+    # No exact days yet, only a timeline whose steps the city marks "incomplete", "active" or "complete".
+    step = dict(re.findall(r"Timeline item (\d+) - (\w+)", page_text(h)))
+    if not {"4", "5"} <= step.keys():
+        problems.append("**Glendale:** the project timeline on the city's page changed; check when warnings and tickets start.")
+        status = None
+    else:
+        status = "Issuing tickets" if step["5"] != "incomplete" else \
+                 "Warnings only" if step["4"] != "incomplete" else "Being built"
+        for n, day, what in (("4", "2027-02-01", "warnings"), ("5", "2027-04-01", "tickets")):
+            if step[n] == "incomplete" and time.strftime("%Y-%m-%d") >= day:
+                problems.append(f"**Glendale:** {what} were planned to start around now, but the city's page doesn't "
+                                "say they have. Check the news.")
     out = []
     for t in re.findall(r"(?s)<table.*?</table>", h):
         for r in cells(t):
@@ -139,7 +130,7 @@ def glendale():
                 street, rest = r[1].split(" between ", 1)
                 a, b = rest.split(" and ", 1)
                 out.append(dict(city="Glendale", district=0, street=street.strip(), frm=a.strip(), to=b.strip(),
-                                limit=None, status=None))
+                                limit=None, status=status))
     if len(out) < 5:
         raise RuntimeError(f"read only {len(out)} Glendale cameras")
     return out
@@ -172,6 +163,27 @@ def iso(d):
         return time.strftime("%Y-%m-%d", time.strptime(d.strip(), "%B %d, %Y"))
     except ValueError:
         return None
+
+
+def malibu(cams):
+    """The page has no camera list, only the day warnings start. Tickets have no date yet."""
+    m = re.search(r"60-day warning phase on ([A-Z][a-z]+ \d{1,2}, \d{4})", page_text(get(WATCH["Malibu"])))
+    start = iso(m.group(1)) if m else None
+    if not start:
+        return
+    today = time.strftime("%Y-%m-%d")
+    for c in cams:
+        if c.get("city") == "Malibu" and c["status"] != "Issuing tickets":
+            new = "Warnings only" if start <= today else "Being built"
+            if c["status"] != new:
+                changes.append(f"Malibu: {c['street']} ({c['from']} → {c['to']}) status {c['status']} → {new}")
+                c["status"] = new
+    if plus(start, WARNING_DAYS) <= today and any(c.get("city") == "Malibu" and c["status"] == "Warnings only" for c in cams):
+        problems.append("**Malibu:** the 60-day warning period is over. Check whether tickets have started.")
+
+
+def plus(day, n):
+    return str(datetime.date.fromisoformat(day) + datetime.timedelta(days=n))
 
 
 WATCH = {  # pages without a usable list: report when their text changes
@@ -232,43 +244,75 @@ def dist(p, q):
     return math.hypot(dx, dy)
 
 
+def la_ticket_dates(cams, dates):
+    """The city can be slow to say tickets started. Each Los Angeles camera gets a ticket day, 60 days
+    after its warnings began, and changes on that day even if the city's list hasn't."""
+    today = time.strftime("%Y-%m-%d")
+    for c in cams:
+        if c.get("city", "Los Angeles") != "Los Angeles":
+            continue
+        i = str(c["id"])
+        if c["status"] == "Being built":
+            dates.pop(i, None)      # not running (or paused): its 60 days start over
+        elif c["status"] == "Warnings only":
+            dates.setdefault(i, plus(today, WARNING_DAYS))
+            if dates[i] <= today:
+                c["status"] = "Issuing tickets"
+
+
+fails = {}
+
+
+def failed(name, text):
+    """City sites hiccup now and then: only tell a person when a page keeps failing."""
+    fails[name] = min(fails.get(name, 0) + 1, GIVE_UP_AFTER)
+    print(f"NOTE {name}: {text}")
+    if fails[name] >= GIVE_UP_AFTER:
+        problems.append(f"**{name}:** {re.sub(r'0x[0-9a-f]+', '', text)}")
+
+
+def good(name):
+    fails.pop(name, None)
+
+
 # ---------- main ----------
 def main():
     cams = json.loads(CAMS.read_text())
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    dates = json.loads(DATES.read_text()) if DATES.exists() else {}
+    before = {c["id"]: c["status"] for c in cams}
+    fails.update(state.get("fails", {}))
     by_key = {key(c.get("city", "Los Angeles"), c["street"], c["from"], c["to"]): c for c in cams}
 
     for name, fn in [("Los Angeles", la), ("Glendale", glendale), ("Long Beach", long_beach)]:
         try:
             found = fn()
         except Exception as ex:
-            problems.append(f"**{name}:** couldn't read the official list ({ex}). The page may have changed; "
-                            "cameras for this city were left as they are.")
+            failed(name, f"couldn't read the official list ({ex}). The page may have changed; "
+                         "cameras for this city were left as they are.")
             continue
+        good(name)
         seen = set()
         for f in found:
-            k = key(f["city"], f["street"], f["frm"], f["to"]) if f["street"] else None
+            k = key(f["city"], f["street"], f["frm"], f["to"])
             c = by_key.get(k)
-            if not c and f.get("raw"):  # LA rows whose columns couldn't be split: match on the whole text
-                r = squash(f["raw"])
-                for kk, cc in by_key.items():
-                    if kk[0] == name and r in (squash(cc["street"] + " " + cc["from"] + " " + cc["to"]),
-                                               squash(cc["street"] + " " + cc["to"] + " " + cc["from"])):
-                        c, k = cc, kk
-                        break
-            if not c and not f["street"]:
-                problems.append(f"**New camera in {name}?** Couldn't split this line of the official list "
-                                f"into street / from / to: `{f['raw']}`. It was not added.")
-                continue
+            if f.get("pos") and (not c or dist(f["pos"], (c["lat"], c["lon"])) > 1000):
+                # The city's map sometimes labels a dot with another camera's details: trust where it is.
+                here = [(kk, cc) for kk, cc in by_key.items() if kk[0] == name
+                        and dist(f["pos"], (cc["lat"], cc["lon"])) < 150]
+                if len(here) == 1:
+                    k, c = here[0]
+                    f = {**f, "limit": None}
             seen.add(k)
             if c:
-                for field in ("status", "limit"):
-                    if f[field] is not None and c[field] != f[field]:
-                        changes.append(f"{name}: {c['street']} ({c['from']} → {c['to']}) {field} "
-                                       f"{c[field]} → {f[field]}")
-                        c[field] = f[field]
+                if f["limit"] is not None and c["limit"] != f["limit"]:
+                    changes.append(f"{name}: {c['street']} ({c['from']} → {c['to']}) limit "
+                                   f"{c['limit']} → {f['limit']}")
+                    c["limit"] = f["limit"]
+                if f["status"] is not None:
+                    c["status"] = f["status"]
                 continue
-            pos = place(f)
+            pos = f.get("pos") or place(f)
             near = [c for c in cams if pos and c.get("city", "Los Angeles") == f["city"]
                     and norm(c["street"]) == norm(f["street"]) and dist(pos, (c["lat"], c["lon"])) < 300]
             if near:  # same camera, spelled differently on the city's list
@@ -291,12 +335,23 @@ def main():
                 problems.append(f"**{name}:** {c['street']} ({c['from']} → {c['to']}) is no longer on the "
                                 "official list. It was kept in the app; check whether it was removed.")
 
+    la_ticket_dates(cams, dates)
+    for c in cams:
+        if c["id"] in before and c["status"] != before[c["id"]]:
+            changes.append(f"{c.get('city', 'Los Angeles')}: {c['street']} ({c['from']} → {c['to']}) status "
+                           f"{before[c['id']]} → {c['status']}")
+    try:
+        malibu(cams)
+    except Exception:
+        pass   # reported just below if the page keeps failing
+
     for name, url in WATCH.items():
         try:
             digest = hashlib.sha256(page_text(get(url)).encode()).hexdigest()
         except Exception as ex:
-            problems.append(f"**{name}:** couldn't open {url} ({ex}).")
+            failed(name, f"couldn't open {url} ({ex}).")
             continue
+        good(name)
         if state.get(url) and state[url] != digest:
             problems.append(f"**{name}:** the city's speed camera page changed: {url} . "
                             "Check it for new or moved cameras.")
@@ -314,13 +369,16 @@ def main():
             c.setdefault("district", 0)
             c.setdefault("approximate", False)
         CAMS.write_text(json.dumps(cams, indent=1, ensure_ascii=False) + "\n")
-    # only report problems that weren't already reported, so a daily run doesn't repeat itself
+    DATES.write_text(json.dumps(dates, indent=1, sort_keys=True) + "\n")
+    state["fails"] = dict(fails)
+    state["month"] = time.strftime("%Y-%m")   # GitHub turns the schedule off after 60 days without a commit
+    # only report problems that weren't already reported, so the runs don't repeat themselves
     digest = hashlib.sha256("\n".join(sorted(problems)).encode()).hexdigest() if problems else ""
     is_new = digest != state.get("last_report", "")
     state["last_report"] = digest
     STATE.write_text(json.dumps(state, indent=1) + "\n")
     if problems and is_new:
-        REPORT.write_text("The daily camera check found something that needs a person:\n\n"
+        REPORT.write_text("The camera check found something that needs a person:\n\n"
                           + "\n".join(f"- {p}" for p in problems)
                           + ("\n\nChanges it made automatically:\n" + "\n".join(f"- {c}" for c in changes)
                              if changes else "") + "\n")

@@ -6,7 +6,7 @@
   "from": "Belmont Ave",
   "to": "Witmer St",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.06298,
   "lon": -118.26213,
   "approximate": false
@@ -18,7 +18,7 @@
   "from": "Cazador St",
   "to": "Macon St (midblock)",
   "limit": 30,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.10419,
   "lon": -118.23753,
   "approximate": false
@@ -30,7 +30,7 @@
   "from": "Avenue 45",
   "to": "Avenue 51",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.102,
   "lon": -118.20316,
   "approximate": false
@@ -42,7 +42,7 @@
   "from": "W Adams Blvd",
   "to": "W 23rd St",
   "limit": 30,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.0294,
   "lon": -118.27522,
   "approximate": false
@@ -54,7 +54,7 @@
   "from": "S Westmoreland Ave",
   "to": "S Hoover St",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.05772,
   "lon": -118.28666,
   "approximate": true
@@ -66,7 +66,7 @@
   "from": "Elden Ave",
   "to": "S Hoover St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.05241,
   "lon": -118.28911,
   "approximate": false
@@ -78,7 +78,7 @@
   "from": "S New Hampshire Ave",
   "to": "S Vermont Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.04001,
   "lon": -118.29239,
   "approximate": true
@@ -102,7 +102,7 @@
   "from": "Vanowen St",
   "to": "Bassett St",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.19458,
   "lon": -118.4138,
   "approximate": false
@@ -114,7 +114,7 @@
   "from": "Archwood St",
   "to": "Vanowen St",
   "limit": 40,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.1925,
   "lon": -118.39652,
   "approximate": false
@@ -126,7 +126,7 @@
   "from": "Tujunga Ave",
   "to": "Klump Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.1649,
   "lon": -118.3774,
   "approximate": false
@@ -138,7 +138,7 @@
   "from": "Ethel Ave",
   "to": "Coldwater Canyon Ave",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.17941,
   "lon": -118.41533,
   "approximate": false
@@ -150,7 +150,7 @@
   "from": "N Cedar Rd",
   "to": "Costello Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.20121,
   "lon": -118.44061,
   "approximate": true
@@ -174,7 +174,7 @@
   "from": "Ethel Ave",
   "to": "Coldwater Canyon Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.18657,
   "lon": -118.41568,
   "approximate": false
@@ -294,7 +294,7 @@
   "from": "Franklin Pl",
   "to": "Camrose Dr",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.10619,
   "lon": -118.3375,
   "approximate": false
@@ -318,7 +318,7 @@
   "from": "Franklin Ave",
   "to": "Los Feliz Blvd",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.10842,
   "lon": -118.30617,
   "approximate": false
@@ -354,7 +354,7 @@
   "from": "Sepulveda Blvd",
   "to": "Kester Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.17213,
   "lon": -118.46181,
   "approximate": true
@@ -366,7 +366,7 @@
   "from": "Cheremoya Ave",
   "to": "Tamarind Ave (north)",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.10526,
   "lon": -118.31964,
   "approximate": false
@@ -378,7 +378,7 @@
   "from": "Sunset Bl",
   "to": "Hyperion Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.0958,
   "lon": -118.28063,
   "approximate": false
@@ -402,7 +402,7 @@
   "from": "W 18th St",
   "to": "Horner St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.04801,
   "lon": -118.37614,
   "approximate": false
@@ -414,7 +414,7 @@
   "from": "W Pico Blvd",
   "to": "W Olympic Blvd",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.05623,
   "lon": -118.37618,
   "approximate": false
@@ -426,7 +426,7 @@
   "from": "W 1st St",
   "to": "Beverly Blvd",
   "limit": 30,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.07494,
   "lon": -118.34404,
   "approximate": false
@@ -438,7 +438,7 @@
   "from": "S La Brea Ave",
   "to": "S Sycamore Ave",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.05718,
   "lon": -118.34376,
   "approximate": false
@@ -450,7 +450,7 @@
   "from": "Clinton St",
   "to": "Waring Ave",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.08286,
   "lon": -118.36147,
   "approximate": false
@@ -462,7 +462,7 @@
   "from": "Alvira St",
   "to": "Stearns Dr",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.05883,
   "lon": -118.36947,
   "approximate": false
@@ -474,7 +474,7 @@
   "from": "N Hayworth Ave",
   "to": "N Orange Grove Ave",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.08379,
   "lon": -118.36023,
   "approximate": false
@@ -486,7 +486,7 @@
   "from": "Greenfield Ave",
   "to": "Purdue Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.03993,
   "lon": -118.43835,
   "approximate": false
@@ -510,7 +510,7 @@
   "from": "Orange Line Busway",
   "to": "Archwood St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.191,
   "lon": -118.50125,
   "approximate": false
@@ -534,7 +534,7 @@
   "from": "Kester Ave",
   "to": "Cedros Ave",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.18667,
   "lon": -118.45527,
   "approximate": true
@@ -582,7 +582,7 @@
   "from": "Roscoe Bl",
   "to": "Strathern St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.21688,
   "lon": -118.43078,
   "approximate": false
@@ -606,7 +606,7 @@
   "from": "Tupper St",
   "to": "Plummer St",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.24112,
   "lon": -118.46755,
   "approximate": false
@@ -630,7 +630,7 @@
   "from": "Newhome Ave",
   "to": "Sherman Grove Ave",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.25974,
   "lon": -118.32077,
   "approximate": false
@@ -654,7 +654,7 @@
   "from": "Glenoaks Blvd",
   "to": "Fellows Ave (midblock)",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.30977,
   "lon": -118.44737,
   "approximate": false
@@ -702,7 +702,7 @@
   "from": "S Vermont Ave",
   "to": "S Hoover St",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 33.97463,
   "lon": -118.28922,
   "approximate": false
@@ -714,7 +714,7 @@
   "from": "W 66th St",
   "to": "W Florence Ave",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 33.97796,
   "lon": -118.29165,
   "approximate": false
@@ -726,7 +726,7 @@
   "from": "W 85th St",
   "to": "W Manchester Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.9612,
   "lon": -118.2826,
   "approximate": true
@@ -774,7 +774,7 @@
   "from": "S Saint Andrews Pl",
   "to": "S Hobart Blvd",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.0108,
   "lon": -118.3083,
   "approximate": true
@@ -786,7 +786,7 @@
   "from": "W 53rd St",
   "to": "W 55th St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.99325,
   "lon": -118.30895,
   "approximate": true
@@ -810,7 +810,7 @@
   "from": "S Budlong Ave",
   "to": "Menlo Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.98914,
   "lon": -118.29255,
   "approximate": true
@@ -834,7 +834,7 @@
   "from": "Wadsworth Ave",
   "to": "S Central Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.96017,
   "lon": -118.25735,
   "approximate": false
@@ -870,7 +870,7 @@
   "from": "Wadsworth Ave",
   "to": "Hooper Ave",
   "limit": 30,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.0037,
   "lon": -118.2588,
   "approximate": true
@@ -882,7 +882,7 @@
   "from": "Brentwood St",
   "to": "Inskeep Ave (midblock)",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.98922,
   "lon": -118.27407,
   "approximate": false
@@ -906,7 +906,7 @@
   "from": "E 91st St (east)",
   "to": "E 92nd Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.95475,
   "lon": -118.25643,
   "approximate": false
@@ -918,7 +918,7 @@
   "from": "3721 La Cienega Bl",
   "to": "Bowesfield St",
   "limit": 45,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.02026,
   "lon": -118.37243,
   "approximate": false
@@ -930,7 +930,7 @@
   "from": "Irolo St",
   "to": "Fedora St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.05264,
   "lon": -118.2983,
   "approximate": false
@@ -942,7 +942,7 @@
   "from": "Sawyer St",
   "to": "18th St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.04379,
   "lon": -118.37669,
   "approximate": false
@@ -954,7 +954,7 @@
   "from": "S Berendo St",
   "to": "S Vermont Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.0636,
   "lon": -118.29314,
   "approximate": false
@@ -966,7 +966,7 @@
   "from": "Crenshaw Blvd",
   "to": "S Bronson Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.0256,
   "lon": -118.33413,
   "approximate": false
@@ -978,7 +978,7 @@
   "from": "3rd Ave",
   "to": "S Van Ness Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.03992,
   "lon": -118.31639,
   "approximate": true
@@ -990,7 +990,7 @@
   "from": "W 24th St",
   "to": "W Adams Blvd",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.03472,
   "lon": -118.309,
   "approximate": true
@@ -1002,7 +1002,7 @@
   "from": "Veronica St",
   "to": "Coliseum St",
   "limit": 40,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.01517,
   "lon": -118.35552,
   "approximate": false
@@ -1014,7 +1014,7 @@
   "from": "W 21st St",
   "to": "W 18th St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.038,
   "lon": -118.31769,
   "approximate": true
@@ -1026,7 +1026,7 @@
   "from": "Lincoln Blvd",
   "to": "Pisani Pl",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 33.99402,
   "lon": -118.45263,
   "approximate": true
@@ -1038,7 +1038,7 @@
   "from": "Butler Ave",
   "to": "405 Fwy",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.026,
   "lon": -118.43219,
   "approximate": false
@@ -1050,7 +1050,7 @@
   "from": "Ohio Ave",
   "to": "Santa Monica Blvd",
   "limit": 30,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.0441,
   "lon": -118.45635,
   "approximate": true
@@ -1062,7 +1062,7 @@
   "from": "Marr St",
   "to": "Thatcher Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.9885,
   "lon": -118.4585,
   "approximate": true
@@ -1074,7 +1074,7 @@
   "from": "Manchester Ave",
   "to": "74th St",
   "limit": 40,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.95993,
   "lon": -118.39136,
   "approximate": true
@@ -1086,7 +1086,7 @@
   "from": "City Limit",
   "to": "Culver Bl",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.95,
   "lon": -118.446,
   "approximate": true
@@ -1098,7 +1098,7 @@
   "from": "Calneva",
   "to": "Corda",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.13123,
   "lon": -118.49075,
   "approximate": false
@@ -1110,7 +1110,7 @@
   "from": "Braddock Dr",
   "to": "Culver Bl",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.99824,
   "lon": -118.41504,
   "approximate": false
@@ -1122,7 +1122,7 @@
   "from": "Lassen St",
   "to": "Plummer St",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.24822,
   "lon": -118.50243,
   "approximate": false
@@ -1134,7 +1134,7 @@
   "from": "118 Fwy",
   "to": "Tulsa St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.27394,
   "lon": -118.50219,
   "approximate": false
@@ -1146,7 +1146,7 @@
   "from": "Petit Ave",
   "to": "Gothic Ave",
   "limit": 40,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.23571,
   "lon": -118.49561,
   "approximate": false
@@ -1158,7 +1158,7 @@
   "from": "Geyser Ave",
   "to": "Yolanda Ave",
   "limit": 40,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.2356,
   "lon": -118.54048,
   "approximate": false
@@ -1170,7 +1170,7 @@
   "from": "Kinzie St",
   "to": "Superior St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.24798,
   "lon": -118.53611,
   "approximate": false
@@ -1182,7 +1182,7 @@
   "from": "Merridy St",
   "to": "Lassen St",
   "limit": 40,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.25135,
   "lon": -118.55346,
   "approximate": false
@@ -1194,7 +1194,7 @@
   "from": "High Glen Way",
   "to": "Reseda Blvd",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.2971,
   "lon": -118.56134,
   "approximate": false
@@ -1206,7 +1206,7 @@
   "from": "Victory Bl",
   "to": "Highlander Rd",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.18467,
   "lon": -118.65585,
   "approximate": true
@@ -1218,7 +1218,7 @@
   "from": "W Sunset Blvd",
   "to": "Hollywood Blvd",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.09988,
   "lon": -118.33869,
   "approximate": false
@@ -1242,7 +1242,7 @@
   "from": "Rosemont Ave",
   "to": "N Alvarado St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.07805,
   "lon": -118.26554,
   "approximate": false
@@ -1254,7 +1254,7 @@
   "from": "N Sycamore Ave",
   "to": "N McCadden Pl",
   "limit": 30,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.09797,
   "lon": -118.3406,
   "approximate": false
@@ -1266,7 +1266,7 @@
   "from": "N Hobart Blvd",
   "to": "N Normandie Ave",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 34.09081,
   "lon": -118.30405,
   "approximate": false
@@ -1278,7 +1278,7 @@
   "from": "Riverside Ter",
   "to": "Allesandro St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.101,
   "lon": -118.2509,
   "approximate": false
@@ -1290,7 +1290,7 @@
   "from": "Virgil Ave",
   "to": "Commonwealth Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.06899,
   "lon": -118.28682,
   "approximate": true
@@ -1302,7 +1302,7 @@
   "from": "Melrose Ave",
   "to": "Marathon St",
   "limit": 30,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.08445,
   "lon": -118.29173,
   "approximate": false
@@ -1314,7 +1314,7 @@
   "from": "S Pecan St",
   "to": "S Boyle Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.04296,
   "lon": -118.22175,
   "approximate": true
@@ -1338,7 +1338,7 @@
   "from": "E 17th St",
   "to": "E 15th St",
   "limit": 25,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.0285,
   "lon": -118.255,
   "approximate": true
@@ -1350,7 +1350,7 @@
   "from": "E 6th St",
   "to": "Winston St",
   "limit": 25,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.04361,
   "lon": -118.24437,
   "approximate": true
@@ -1362,7 +1362,7 @@
   "from": "S Flower St",
   "to": "S Grand Ave",
   "limit": 25,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.04805,
   "lon": -118.2578,
   "approximate": false
@@ -1374,7 +1374,7 @@
   "from": "E 6th St",
   "to": "E 4th St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.03954,
   "lon": -118.21245,
   "approximate": false
@@ -1398,7 +1398,7 @@
   "from": "N Mission Rd",
   "to": "Lord St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.0598,
   "lon": -118.21364,
   "approximate": false
@@ -1422,7 +1422,7 @@
   "from": "E 109th St",
   "to": "E 114th St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.93231,
   "lon": -118.25426,
   "approximate": false
@@ -1434,7 +1434,7 @@
   "from": "E Century Blvd",
   "to": "E 108th St",
   "limit": 25,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.93786,
   "lon": -118.24401,
   "approximate": true
@@ -1446,7 +1446,7 @@
   "from": "Fifth Blvd (midblock)",
   "to": "Grandee Ave",
   "limit": 30,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.94322,
   "lon": -118.24351,
   "approximate": true
@@ -1458,7 +1458,7 @@
   "from": "E 110th St",
   "to": "E 113th St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.9338,
   "lon": -118.23905,
   "approximate": true
@@ -1470,7 +1470,7 @@
   "from": "W 1st St",
   "to": "W 2nd St",
   "limit": 35,
-  "status": "Warnings only",
+  "status": "Issuing tickets",
   "lat": 33.74225,
   "lon": -118.29232,
   "approximate": false
@@ -1482,7 +1482,7 @@
   "from": "Avalon Blvd",
   "to": "Stanford Ave",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.93106,
   "lon": -118.26518,
   "approximate": false
@@ -1494,7 +1494,7 @@
   "from": "253rd St",
   "to": "255th St",
   "limit": 35,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 33.793,
   "lon": -118.29084,
   "approximate": false
