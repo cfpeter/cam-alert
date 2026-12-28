@@ -1193,7 +1193,7 @@
   "street": "Sesnon Blvd",
   "from": "High Glen Way",
   "to": "Reseda Blvd",
-  "limit": 45,
+  "limit": 50,
   "status": "Warnings only",
   "lat": 34.2971,
   "lon": -118.56134,
