@@ -1858,7 +1858,7 @@
   "from": "Decker Canyon Rd",
   "to": "Decker Canyon Rd",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.0505,
   "lon": -118.9125,
   "approximate": true
@@ -1871,7 +1871,7 @@
   "from": "Guernsey Ave",
   "to": "Morning View Dr",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.02414,
   "lon": -118.83361,
   "approximate": false
@@ -1884,7 +1884,7 @@
   "from": "Latigo Canyon Rd",
   "to": "Latigo Canyon Rd",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.03006,
   "lon": -118.75471,
   "approximate": true
@@ -1897,7 +1897,7 @@
   "from": "Carbon Beach Ter",
   "to": "Carbon Canyon Rd",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.03871,
   "lon": -118.65508,
   "approximate": false
@@ -1910,7 +1910,7 @@
   "from": "Tuna Canyon Rd",
   "to": "Tuna Canyon Rd",
   "limit": 45,
-  "status": "Being built",
+  "status": "Warnings only",
   "lat": 34.03946,
   "lon": -118.58947,
   "approximate": true
